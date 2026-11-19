@@ -13069,7 +13069,7 @@ b49778 DEFB 18,208   ; y=13, z=1; left, right, up/right
 ; This byte is probably a remnant of a location descriptor table.
 u49791 DEFB 92
 
-; Location descriptors (x-coordinate 155, 235, 251)
+; Location descriptors (x-coordinates 155, 235, 251)
 ;
 ; Used by the routine at #R60179.
 ; .
@@ -13777,7 +13777,7 @@ b50084 DEFB 58,128   ; y=33, z=1; left
 ; Used by the routine at #R60179. This descriptor corresponds to the steps
 ; leading up from the road to the first floor of the apartment building next to
 ; no. 74 (x=9), and the steps leading up from the road to the first floor of
-; the apartment building next to no. 74 (x=193).
+; the apartment building next to no. 19 (x=193).
 ; .
 ; #UDGTABLE(locdesc)
 ; { #CALL(ld_img(9,34,2,128)) | #CALL(ld_img(193,34,2,128)) }
