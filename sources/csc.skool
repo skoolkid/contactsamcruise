@@ -4954,6 +4954,7 @@ c28886 LD L,4        ; Point #REGhl at byte #b4 of the character's buffer
                      ; points at the character's y-coordinate)
  28911 CP 56         ; {Jump if x<56 (the character is in no. 74 or the
  28913 JR C,28930    ; apartment building next to it)}
+@bfix=CP 103         ; {Return with the zero flag reset if 56<=x<=102 (the
  28915 CP 104        ; {Return with the zero flag reset if 56<=x<=103 (the
  28917 RET C         ; character is in the hotel, whose roof is inaccessible)}
  28918 CP 123        ; {Jump if 104<=x<=122 (the character is in no. 31)
@@ -4961,6 +4962,7 @@ c28886 LD L,4        ; Point #REGhl at byte #b4 of the character's buffer
  28922 CP 207        ; {Jump if 123<=x<=206 (the character is in the police
  28924 JR C,28930    ; station, no. 27 or the apartment building next to no.
                      ; 19)}
+@bfix=CP 223         ; {Jump if 207<=x<=222 (the character is in no. 19)
  28926 CP 222        ; {Jump if 207<=x<=221 (the character is in no. 19)
  28928 JR C,28934    ; }
 ; If we get here, then the character is in the apartment building at the far

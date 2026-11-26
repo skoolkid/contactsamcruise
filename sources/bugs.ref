@@ -12,6 +12,38 @@ the police if he's facing right, but visible if he's facing left.
 
 POKE #R28910(28910),44
 
+But even with this fix in place, there are still a couple of places outside
+that Sam can evade detection, no matter which way he's facing. One is the far
+left edge of the roof of no. 31, at x-coordinate 103.
+
+#PUSHS
+#CALL(place_char(230,103,13,1,0))
+#UDGTABLE
+{ #CALL(play_area(trouble_with_hiding,96,11,16,10,2,1,,,2)) }
+TABLE#
+#POPS
+
+The reason this works as a hiding place is that the routine at #R28886 regards
+the x-coordinate range 56-103 as being inside the hotel.
+
+POKE #R28915(28916),103 (reduce the hotel's range to 56-102)
+
+The other hiding place is the far right edge of the roof of no. 19, at
+x-coordinate 222.
+
+#PUSHS
+#CALL(place_char(230,222,13,1,0))
+#UDGTABLE
+{ #CALL(play_area(trouble_with_hiding2,215,11,16,10,2,1,,,2)) }
+TABLE#
+#POPS
+
+The reason this works is that the routine at #R28886 regards no. 19's
+x-coordinate range to be 207-221, and so x-coordinate 222 is taken to be inside
+no. 17.
+
+POKE #R28926(28927),223 (extend no. 19's range to 207-222)
+
 [Bug:hidingInPlainSight:Hiding in plain sight]
 If Sam is wanted by the police, one place he can go and be certain that the
 cops will not get him is the far right edge of the roof of the apartment

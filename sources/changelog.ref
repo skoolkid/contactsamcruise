@@ -3,6 +3,12 @@
 [Page:Changelog]
 SectionType=BulletPoints
 
+[Changelog:YYYYMMDD]
+-
+
+- In #BUG(troubleHiding)(), added two places outside that Sam can hide even
+  with the fix applied
+
 [Changelog:20260410]
 -
 
