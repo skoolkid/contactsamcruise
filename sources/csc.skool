@@ -6592,8 +6592,8 @@ c30458 CALL 29854    ; Is Sam standing next to a telephone?
 c30511 LD HL,32666   ; #R32666 holds the identifier of the telephone that Sam
                      ; is calling
  30514 LD A,(HL)     ; Pick this up in #REGa
- 30515 AND 31        ; {#REGe=x-coordinate of the leftmost column of the
- 30517 ADD A,A       ; 8-tile wide segment of the play area that contains the
+ 30515 AND 31        ; {#REGe=x-coordinate of the leftmost column of the 8-tile
+ 30517 ADD A,A       ; 8-wide segment of the play area that contains the
  30518 ADD A,A       ; telephone (0, 8, 16,...248)
  30519 ADD A,A       ;
  30520 LD E,A        ; }
@@ -24182,8 +24182,8 @@ s64323 DEFS 3
 @label=LANDINGY
 b64326 DEFB 13       ; Landing y-coordinate when stepping off the right edge of
                      ; the roof of the apartment building next to no. 74, the
-                     ; right edge of the roof of the apartment building next
-                     ; to no. 19, or the left edge of the roof of no. 17
+                     ; right edge of the roof of the apartment building next to
+                     ; no. 19, or the left edge of the roof of no. 17
  64327 DEFB 35       ; Landing y-coordinate (road) when stepping off the left
                      ; edge of the roof of the apartment building next to no.
                      ; 19, or off the fire escape on that building from the
