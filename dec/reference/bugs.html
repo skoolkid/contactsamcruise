@@ -3,6 +3,7 @@
 <head>
 <title>Contact Sam Cruise: Bugs</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Bugs">
@@ -57,6 +58,44 @@ the police if he's facing right, but visible if he's facing left.
 </div>
 <div class="paragraph">
 POKE <a href="../asm/28886.html#28910">28910</a>,44
+</div>
+<div class="paragraph">
+But even with this fix in place, there are still a couple of places outside
+that Sam can evade detection, no matter which way he's facing. One is the far
+left edge of the roof of no. 31, at x-coordinate 103.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="trouble_with_hiding" src="../../images/play_area/trouble_with_hiding.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The reason this works as a hiding place is that the routine at <a href="../asm/28886.html">28886</a> regards
+the x-coordinate range 56-103 as being inside the hotel.
+</div>
+<div class="paragraph">
+POKE <a href="../asm/28886.html#28915">28916</a>,103 (reduce the hotel's range to 56-102)
+</div>
+<div class="paragraph">
+The other hiding place is the far right edge of the roof of no. 19, at
+x-coordinate 222.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="trouble_with_hiding2" src="../../images/play_area/trouble_with_hiding2.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The reason this works is that the routine at <a href="../asm/28886.html">28886</a> regards no. 19's
+x-coordinate range to be 207-221, and so x-coordinate 222 is taken to be inside
+no. 17.
+</div>
+<div class="paragraph">
+POKE <a href="../asm/28886.html#28926">28927</a>,223 (extend no. 19's range to 207-222)
 </div>
 </div>
 <div><span id="hidingInPlainSight"></span></div>
@@ -113,7 +152,7 @@ room in the apartments next to no. 19, call the police, hang up, go to the
 right edge of the roof of the apartments, throw the hook over the roof of
 no. 19, make your way across the rope to the roof of no. 17, and go down into
 the room above Sam's office. Instead of following Sam there, the police will go
-to Sam's office instead and run up and down continuously.
+to Sam's office and run up and down continuously.
 </div>
 <div class="paragraph">
 <table class="">
@@ -429,7 +468,7 @@ When Sam knocks a character over by landing on his head from above, that
 character is supposed to:
 </div>
 <div class="paragraph">
-<div>(1) drop to the the floor and remain there for a brief period</div>
+<div>(1) drop to the floor and remain there for a brief period</div>
 <div>(2) stand up and stagger around for another brief period</div>
 <div>(3) walk back to the spot where he was hit on the head</div>
 <div>(4) resume whatever he was doing at the time he was struck</div>
@@ -624,7 +663,7 @@ steps, just above the sidewalk:
 <div class="paragraph">
 (Sam can get here without being caught by the gangster either by going via the
 roof of no. 27 - assuming he has the key to that house - or by calling the
-police and enduring a brief stint in jail first.)  When the gangster is beyond
+police and enduring a brief stint in jail first.) When the gangster is beyond
 the left edge of the police station steps, step down onto the sidewalk, and
 then quickly back up onto the police station steps. The gangster will follow
 Sam onto the first step above the sidewalk and then freeze:
@@ -856,7 +895,7 @@ banknote from view.
 <div class="box-title">Run, gangster, run</div>
 <div class="paragraph">
 Approach the gangster on the catwalk from the left, and stop at the point where
-moving right once would make the gangster starting chasing Sam (who is shown
+moving right once would make the gangster start chasing Sam (who is shown
 outside here for clarity):
 </div>
 <div class="paragraph">
@@ -981,9 +1020,9 @@ through the window.</div>
 </div>
 </div>
 <footer>
-<div class="release">The complete Contact Sam Cruise RAM disassembly 20260410</div>
+<div class="release">The complete Contact Sam Cruise RAM disassembly 20261128</div>
 <div class="copyright">&#169; 1986 Microsphere Computer Services Ltd. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../../reference/bugs.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>
